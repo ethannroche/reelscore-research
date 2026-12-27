@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reelscore"
+version = "0.2.0"
+description = "Review local video edits against custom delivery requirements and benchmark rankings."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scikit-learn>=1.3"]
+license = "MIT"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+reelscore = "reelscore.cli:main"
+
+[tool.setuptools]
+packages = ["reelscore", "reelscore.collect"]
+include-package-data = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py", "test-*.py"]

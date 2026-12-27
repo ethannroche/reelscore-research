@@ -1,0 +1,430 @@
+{
+  "same_day": {
+    "channels": 542,
+    "eligible": 3258,
+    "excluded_sparse": 0,
+    "ignored_extra_outcomes": 0,
+    "count_declines_after_day2": 26,
+    "hits": {
+      "recent_gain": 377,
+      "total_views": 323,
+      "two_day_gain": 352
+    },
+    "accuracy_pct": {
+      "recent_gain": 69.557,
+      "total_views": 59.594,
+      "two_day_gain": 64.945
+    },
+    "random_expected_pct": 23.527,
+    "recent_minus": {
+      "total_views": {
+        "wins": 102,
+        "losses": 48,
+        "same_result": 392,
+        "difference_pp": 9.963,
+        "paired_95pct_pp": [
+          5.72,
+          14.207
+        ]
+      },
+      "two_day_gain": {
+        "wins": 57,
+        "losses": 32,
+        "same_result": 453,
+        "difference_pp": 4.613,
+        "paired_95pct_pp": [
+          1.292,
+          7.934
+        ]
+      }
+    },
+    "partial_identification": {
+      "channels": 735,
+      "complete_channels": 542,
+      "missing_videos": 1040,
+      "identical_picks": 480,
+      "unresolved_channels": 61,
+      "count_declines": 26,
+      "paired_net_hits": [
+        -7,
+        115
+      ],
+      "paired_bounds_pp": [
+        -0.95238,
+        15.64626
+      ]
+    },
+    "planned_groups": 735,
+    "planned_videos": 4298,
+    "missing_groups": 193,
+    "attrition_bounds_pp": {
+      "total_views": [
+        -0.952,
+        15.646
+      ],
+      "two_day_gain": [
+        -1.361,
+        8.163
+      ]
+    }
+  },
+  "same_day_12_20": {
+    "channels": 68,
+    "eligible": 364,
+    "excluded_sparse": 0,
+    "ignored_extra_outcomes": 0,
+    "count_declines_after_day2": 1,
+    "hits": {
+      "recent_gain": 44,
+      "total_views": 38,
+      "two_day_gain": 35
+    },
+    "accuracy_pct": {
+      "recent_gain": 64.706,
+      "total_views": 55.882,
+      "two_day_gain": 51.471
+    },
+    "random_expected_pct": 25.406,
+    "recent_minus": {
+      "total_views": {
+        "wins": 11,
+        "losses": 5,
+        "same_result": 52,
+        "difference_pp": 8.824,
+        "paired_95pct_pp": [
+          -2.941,
+          20.588
+        ]
+      },
+      "two_day_gain": {
+        "wins": 11,
+        "losses": 2,
+        "same_result": 55,
+        "difference_pp": 13.235,
+        "paired_95pct_pp": [
+          2.941,
+          23.529
+        ]
+      }
+    },
+    "partial_identification": {
+      "channels": 95,
+      "complete_channels": 68,
+      "missing_videos": 165,
+      "identical_picks": 61,
+      "unresolved_channels": 10,
+      "count_declines": 1,
+      "paired_net_hits": [
+        -4,
+        16
+      ],
+      "paired_bounds_pp": [
+        -4.21053,
+        16.84211
+      ]
+    },
+    "planned_groups": 95,
+    "planned_videos": 529,
+    "missing_groups": 27,
+    "attrition_bounds_pp": {
+      "total_views": [
+        -4.211,
+        16.842
+      ],
+      "two_day_gain": [
+        2.105,
+        16.842
+      ]
+    }
+  },
+  "archive": "be74d041d5bada889015682e9d69e88f61e2b37c9b41ca7fb9adcc72ae9768f8",
+  "first_observation": [
+    "2024-09-30",
+    "2024-12-04"
+  ],
+  "short": {
+    "source_rows": 62389,
+    "excluded_repeated_id_rows": 1509,
+    "duration_date_match": 17511,
+    "known_at_day2": 10444,
+    "missing_day19": 2984,
+    "retained_before_group_floor": 7460,
+    "channels": 605,
+    "eligible": 3865,
+    "excluded_sparse": 3595,
+    "ignored_extra_outcomes": 3595,
+    "count_declines_after_day2": 30,
+    "hits": {
+      "recent_gain": 424,
+      "total_views": 366,
+      "two_day_gain": 401
+    },
+    "accuracy_pct": {
+      "recent_gain": 70.083,
+      "total_views": 60.496,
+      "two_day_gain": 66.281
+    },
+    "random_expected_pct": 22.863,
+    "recent_minus": {
+      "total_views": {
+        "wins": 116,
+        "losses": 58,
+        "same_result": 431,
+        "difference_pp": 9.587,
+        "paired_95pct_pp": [
+          5.455,
+          13.719
+        ]
+      },
+      "two_day_gain": {
+        "wins": 60,
+        "losses": 37,
+        "same_result": 508,
+        "difference_pp": 3.802,
+        "paired_95pct_pp": [
+          0.661,
+          6.942
+        ]
+      }
+    }
+  },
+  "brief_length": {
+    "source_rows": 62389,
+    "excluded_repeated_id_rows": 1509,
+    "duration_date_match": 2803,
+    "known_at_day2": 1703,
+    "missing_day19": 520,
+    "retained_before_group_floor": 1183,
+    "channels": 73,
+    "eligible": 412,
+    "excluded_sparse": 771,
+    "ignored_extra_outcomes": 771,
+    "count_declines_after_day2": 1,
+    "hits": {
+      "recent_gain": 47,
+      "total_views": 40,
+      "two_day_gain": 40
+    },
+    "accuracy_pct": {
+      "recent_gain": 64.384,
+      "total_views": 54.795,
+      "two_day_gain": 54.795
+    },
+    "random_expected_pct": 24.439,
+    "recent_minus": {
+      "total_views": {
+        "wins": 13,
+        "losses": 6,
+        "same_result": 54,
+        "difference_pp": 9.589,
+        "paired_95pct_pp": [
+          -2.74,
+          20.548
+        ]
+      },
+      "two_day_gain": {
+        "wins": 11,
+        "losses": 4,
+        "same_result": 58,
+        "difference_pp": 9.589,
+        "paired_95pct_pp": [
+          0.0,
+          20.548
+        ]
+      }
+    }
+  },
+  "short_complete_groups": {
+    "source_rows": 62389,
+    "excluded_repeated_id_rows": 1509,
+    "duration_date_match": 17511,
+    "known_at_day2": 10444,
+    "missing_day19": 2984,
+    "retained_before_group_floor": 6514,
+    "channels": 498,
+    "eligible": 3268,
+    "excluded_sparse": 3246,
+    "ignored_extra_outcomes": 3246,
+    "count_declines_after_day2": 22,
+    "hits": {
+      "recent_gain": 352,
+      "total_views": 295,
+      "two_day_gain": 330
+    },
+    "accuracy_pct": {
+      "recent_gain": 70.683,
+      "total_views": 59.237,
+      "two_day_gain": 66.265
+    },
+    "random_expected_pct": 22.774,
+    "recent_minus": {
+      "total_views": {
+        "wins": 100,
+        "losses": 43,
+        "same_result": 355,
+        "difference_pp": 11.446,
+        "paired_95pct_pp": [
+          6.827,
+          16.064
+        ]
+      },
+      "two_day_gain": {
+        "wins": 51,
+        "losses": 29,
+        "same_result": 418,
+        "difference_pp": 4.418,
+        "paired_95pct_pp": [
+          0.803,
+          8.032
+        ]
+      }
+    }
+  },
+  "short_late": {
+    "source_rows": 62389,
+    "excluded_repeated_id_rows": 1509,
+    "duration_date_match": 14808,
+    "known_at_day2": 8277,
+    "missing_day19": 2763,
+    "retained_before_group_floor": 5514,
+    "channels": 436,
+    "eligible": 2709,
+    "excluded_sparse": 2805,
+    "ignored_extra_outcomes": 2805,
+    "count_declines_after_day2": 27,
+    "hits": {
+      "recent_gain": 301,
+      "total_views": 250,
+      "two_day_gain": 284
+    },
+    "accuracy_pct": {
+      "recent_gain": 69.037,
+      "total_views": 57.339,
+      "two_day_gain": 65.138
+    },
+    "random_expected_pct": 22.782,
+    "recent_minus": {
+      "total_views": {
+        "wins": 85,
+        "losses": 34,
+        "same_result": 317,
+        "difference_pp": 11.697,
+        "paired_95pct_pp": [
+          6.881,
+          16.514
+        ]
+      },
+      "two_day_gain": {
+        "wins": 42,
+        "losses": 25,
+        "same_result": 369,
+        "difference_pp": 3.899,
+        "paired_95pct_pp": [
+          0.229,
+          7.569
+        ]
+      }
+    }
+  },
+  "labeled_sha256": "6e8b8b750100826481d3e1f6169a15ea2b999b90d8eccc6549e8cd7b8357b649",
+  "matched_literals": {
+    "channel_id": 26428,
+    "duration": 26428,
+    "day0": 26428,
+    "day1": 16906,
+    "day2": 17094,
+    "day19": 23645
+  },
+  "labeled": {
+    "source_rows": 27511,
+    "excluded_repeated_id_rows": 1083,
+    "duration_date_match": 26428,
+    "known_at_day2": 26428,
+    "missing_day19": 0,
+    "retained_before_group_floor": 26428,
+    "channels": 1991,
+    "eligible": 14246,
+    "excluded_sparse": 12182,
+    "ignored_extra_outcomes": 12182,
+    "count_declines_after_day2": 180,
+    "hits": {
+      "recent_gain": 1404,
+      "total_views": 1169,
+      "two_day_gain": 1342
+    },
+    "accuracy_pct": {
+      "recent_gain": 70.517,
+      "total_views": 58.714,
+      "two_day_gain": 67.403
+    },
+    "random_expected_pct": 22.001,
+    "recent_minus": {
+      "total_views": {
+        "wins": 398,
+        "losses": 163,
+        "same_result": 1430,
+        "difference_pp": 11.803,
+        "paired_95pct_pp": [
+          9.493,
+          14.013
+        ]
+      },
+      "two_day_gain": {
+        "wins": 141,
+        "losses": 79,
+        "same_result": 1771,
+        "difference_pp": 3.114,
+        "paired_95pct_pp": [
+          1.708,
+          4.52
+        ]
+      }
+    }
+  },
+  "labeled_61_90": {
+    "source_rows": 27511,
+    "excluded_repeated_id_rows": 1083,
+    "duration_date_match": 2038,
+    "known_at_day2": 2038,
+    "missing_day19": 0,
+    "retained_before_group_floor": 2038,
+    "channels": 166,
+    "eligible": 768,
+    "excluded_sparse": 1270,
+    "ignored_extra_outcomes": 1270,
+    "count_declines_after_day2": 18,
+    "hits": {
+      "recent_gain": 114,
+      "total_views": 89,
+      "two_day_gain": 107
+    },
+    "accuracy_pct": {
+      "recent_gain": 68.675,
+      "total_views": 53.614,
+      "two_day_gain": 64.458
+    },
+    "random_expected_pct": 25.686,
+    "recent_minus": {
+      "total_views": {
+        "wins": 34,
+        "losses": 9,
+        "same_result": 123,
+        "difference_pp": 15.06,
+        "paired_95pct_pp": [
+          7.831,
+          22.289
+        ]
+      },
+      "two_day_gain": {
+        "wins": 14,
+        "losses": 7,
+        "same_result": 145,
+        "difference_pp": 4.217,
+        "paired_95pct_pp": [
+          -1.205,
+          9.639
+        ]
+      }
+    }
+  }
+}

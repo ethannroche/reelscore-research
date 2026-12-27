@@ -1,0 +1,11 @@
+# Historical replay design
+
+This exploratory design followed a schema inspection, subgroup counts and a preview of two records. The [results](Momentum.md) include later sensitivity checks.
+
+Use Sloth's labeled CSV SHA256 6e8b8b750100826481d3e1f6169a15ea2b999b90d8eccc6549e8cd7b8357b649. Exclude all repeated video IDs from this historical file. For each channel title with at least three eligible records (preexisting >60 s videos, English-title selected), choose a video by the most recent one-step gain (day2-day1), compare against ranking by latest total (day2) and two-step gain (day2-day0). Break score ties by video ID ascending. Primary metric: equal-weight fraction of groups where the pick would match the largest net gain from observation day2 to day19 in its channel. Tied winners all receive credit. Report paired 95% intervals resampling title groups, counts of agreement and disagreement and random-pick expectation. No tuning or fitting. Report separate 61–90s sensitivity with same group floor. Document missing and duplicate counts. This is an early monitoring replay with relative ages, not same-calendar validation, prepublication prediction or evidence about actual finance Shorts. New data should use genuine stable account IDs and a frozen forecast file.
+
+Separate follow-up before parsing the raw study outcomes. Apply the identical method to original raw observations for positive-duration videos of at most 60 seconds. Require actual contiguous dates for observations 0,1,2 and day 19 on the correct day. Same endpoint, tie rule, three-video minimum and removal of repeated IDs. Pre-specify 12–20s as a separate small sensitivity subset if present. No label assumptions about aspect ratio or finance.
+
+Exploratory checks after viewing both aggregate comparisons. Repeat the short comparison on groups with every early candidate observed on day 19. Separately restrict first observation dates to November 1 onward. The later subset was already part of the full sample. This is not an independent test set.
+
+Additional operational check after the above. Restrict each title to its earliest eligible calendar date using day 0–2 only, then exclude the entire group if any member lacks day 19. Preserve a denominator for these missing groups and bound the paired difference with their outcomes unknown.
