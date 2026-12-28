@@ -159,7 +159,7 @@ def caption_coverage(path: str, duration: float, samples: int = 8) -> dict:
     times = [duration * (i + 0.5) / samples for i in range(samples)]
     hits = sum(1 for t in times if len(text_on_screen(path, t).split()) >= 2)
     opening = text_on_screen(path, 0.2)
-    return {"caption_coverage": round(hits / samples, 2), "text_at_open": opening[:120]}
+    return {"caption_coverage": hits / samples, "text_at_open": opening[:120]}
 
 
 def measure(path: str, ocr: bool = True, *, max_seconds: int | None = None) -> dict:

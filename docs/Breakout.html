@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What a fast start misses | ReelScore</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#102c34;font:16px/1.55 system-ui,sans-serif;
+font-variant-numeric:tabular-nums}main{max-width:815px;margin:auto;padding:32px clamp(16px,5vw,48px)}
+h1,h2{font:normal 2.1rem/1.09 Georgia,serif;letter-spacing:-.035em;margin:.4em 0}
+h1{font-size:clamp(2.5rem,6vw,4.3rem)}p{margin:.8em 0}header{border-top:5px solid;padding-top:15px}
+header,small,footer{color:#364f52}section,footer{border-top:1px solid #9faeab;padding:20px 0;margin-top:15px}
+small{font-weight:700;letter-spacing:.06em;text-transform:uppercase}a{color:#005749;text-underline-offset:3px}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:clamp(.73rem,2.4vw,.96rem)}
+td,th{padding:8px 2px;text-align:right;border-bottom:1px solid #b4c3c0}th:first-child{text-align:left;width:38%}
+caption{text-align:left;margin-bottom:10px}aside{padding:16px 20px;background:#0f4145;color:#fff9e7;
+border-left:4px solid #c9723b;margin:20px 0}footer{font-size:.9rem}strong{font-weight:680}
+h1,p,th,td,aside{overflow-wrap:anywhere}
+.bar{height:14px;background:#d5dfd8;margin:.5rem 0 1rem}.bar span{display:block;background:#07685b;height:100%}
+@media print{body{background:#fff}section{break-inside:avoid}aside{background:#fff;color:#132c34}}
+</style></head>
+<body><main><header><small>ReelScore / YouTube / Historical replay</small>
+<h1>What a fast start misses</h1>
+<p>Of 680 accelerating posts, <strong>591 failed to triple</strong> their day-two count by day 19.
+Fast starts offered a clue. Most eventual breakouts were in the much larger group that was flat or slowing.</p></header>
+<section><small>November 1–15, 2024 · first observations</small><h2>Who tripled?</h2>
+<p>An accelerating post added more views in the second daily interval than in the first.</p><p><strong>Accelerating · 13.09%</strong>
+&nbsp; 89 / 680 tripled</p>
+<div class="bar" aria-hidden="true"><span style="width:65.441%"></span></div><p><strong>Flat or slowing · 5.33%</strong>
+&nbsp; 111 / 2,083 tripled</p>
+<div class="bar" aria-hidden="true"><span style="width:26.6445%"></span></div>
+<p>Bars span 0 to 20%. 111 of the 200 posts that tripled did so without accelerating.
+These counts include all observed traffic. The archive has no promotion flags, first lines or verified upload ages.</p></section>
+<section><h2>Does this help a forecast?</h2>
+<table><caption>Brier scores on 2,763 later clips. Lower means smaller squared probability errors.</caption>
+<thead><tr><th scope="col">Inputs</th><th scope="col">Equal clip</th><th scope="col">Equal name</th></tr></thead>
+<tbody><tr><th scope="row">Base rate</th><td>0.067429</td>
+<td>0.069796</td></tr><tr><th scope="row">Early views + length</th><td>0.065273</td>
+<td>0.067247</td></tr><tr><th scope="row">Add acceleration</th><td>0.064857</td>
+<td>0.067265</td></tr></tbody></table>
+<p>Adding acceleration slightly improved the average per clip. Weighting each of the 1,549 display
+names equally erased that advantage. Names can combine unrelated accounts.</p>
+<aside>Keep the slower clips in the review queue. To evaluate an opening, compare actual first seconds
+with matched organic retention, shares, saves and subsequent views.</aside>
+<p><a href="Hook%20review.html">Open a fictional matched example</a></p></section>
+<section><h2>What is missing?</h2>
+<p>All 2,763 posts in the test window had outcomes. The next 4,682 eligible posts
+included 2,506 without day-19 counts. We leave them visible in a separate sensitivity check.</p>
+<p>From 62,389 rows, 9,414 unique-ID clips qualified after duration, early-count and minimum-view screens.
+A separate 545 of those fell between the training and test dates.</p></section>
+<footer>Source · <a href="https://zenodo.org/records/14602718">Gustav Sloth, YouTube Videos With View Count Time Series</a>,
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. ReelScore selected observations, defined the threshold and fit the forecasts after examining the archive.
+This retrospective replay cannot identify an organic lift or editing effect.
+<p><a href="Openings.md">Method and limitations</a> · <a href="Breakout.json">Scores and sensitivity</a></p></footer></main></body></html>

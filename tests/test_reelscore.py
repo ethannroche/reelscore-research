@@ -169,3 +169,108 @@ def test_compare_requires_local_inputs(tmp_path, capsys):
         cli.main(["compare", "--ours", "missing.json", "--higgsfield", str(tmp_path)])
     assert exc.value.code == 2
     assert "invalid comparison input" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("zero", [0, "0"])
+def test_recorded_zero_is_an_engagement_rate(zero):
+    from reelscore import backtest as bt
+
+    row = dict(reach=1000, account_median=250, sends=zero, saves=zero)
+    assert bt._target(row) == 0
+    assert bt._target(dict(row, saves=4)) == 0.002
+    assert bt._target(dict(row, sends="", saves="")) == 4
+
+
+@pytest.mark.parametrize("change", [
+    {"saves": ""}, {"reach": 0}, {"sends": -1}, {"saves": "nan"}, {"reach": "inf"},
+])
+def test_bad_observation_never_falls_back_to_reach(change):
+    from reelscore import backtest as bt
+
+    row = dict(reach=1000, account_median=250, sends=0, saves=0)
+    with pytest.raises(ValueError):
+        bt._target({**row, **change})
+
+
+def test_graded_backtest_does_not_mix_outcome_units():
+    from reelscore import backtest as bt
+
+    row = dict.fromkeys(bt.KEYS, 50) | dict(reach=1000, account_median=250)
+    with pytest.raises(ValueError, match="mix"):
+        bt.walk_forward([row, dict(row, sends=0, saves=0)])
+
+
+def test_all_zero_outcomes_have_no_lift_and_valid_json():
+    import json
+    from reelscore import backtest as bt
+
+    row = dict.fromkeys(bt.KEYS, 50) | dict(reach=1000, sends=0, saves=0)
+    result = bt.walk_forward([row] * 50)
+    assert result["top_third_vs_bottom_third"] is None
+    assert result["status"] == "unproven"
+    json.dumps(result, allow_nan=False)
+
+
+def test_metadata_owner_label_requires_both_observations():
+    from reelscore import backtest as bt
+
+    assert bt._send_save_rate(dict(reach=1000)) is None
+    assert bt._send_save_rate(dict(reach=1000, shares=0, saves="")) is None
+    assert bt._send_save_rate(dict(reach=1000, shares=0, saves=0)) == 0
+
+
+def test_graded_cli_reports_target_and_rejects_mixed_csv(tmp_path, capsys):
+    import json
+    from reelscore import cli
+
+    path, report = tmp_path / "graded.csv", tmp_path / "report.md"
+    header = "posted_at,platform,niche,hook,pace,sound_off,audio,share,reach,account_median,sends,saves\n"
+    row = "2026-01-01,local,finance,1,2,3,4,5,100,20,,\n"
+    path.write_text(header + row)
+    assert cli.main(["backtest", "--corpus", str(path)]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["local/finance"]["target"] == "reach_over_median"
+    assert cli.main(["report", "--corpus", str(path), "--out", str(report)]) == 0
+    assert "reach_over_median" in report.read_text()
+    existing = report.read_bytes()
+    path.write_text(header + row + "2026-01-02,local,finance,1,2,3,4,5,100,20,0,0\n")
+    for command in [["backtest"], ["report", "--out", str(report)]]:
+        assert cli.main(command + ["--corpus", str(path)]) == 2
+        assert "cannot mix" in capsys.readouterr().err
+    assert report.read_bytes() == existing
+
+
+@pytest.mark.parametrize("field,bad", [("hook", "nan"), ("pace", "inf"), ("audio", "-inf")])
+def test_nonfinite_grades_cannot_create_false_signal(field, bad):
+    from reelscore import backtest as bt
+
+    base = dict.fromkeys(bt.KEYS, 50) | dict(reach=1000, saves=0)
+    rows = [dict(base, sends=1 if i < 40 else 100) for i in range(50)]
+    assert bt.walk_forward(rows)["rank_corr"] == 0
+    rows[40][field] = bad
+    with pytest.raises(ValueError, match="finite"):
+        bt.walk_forward(rows)
+
+
+def test_nonfinite_derived_target_and_prediction_are_rejected(monkeypatch):
+    from reelscore import backtest as bt
+
+    base = dict.fromkeys(bt.KEYS, 50) | dict(reach=1000, sends=1, saves=0)
+    with pytest.raises(ValueError, match="finite"):
+        bt.walk_forward([dict(base, reach=1e-200, sends=1e200)])
+    monkeypatch.setattr(bt, "_fit", lambda x, y: (np.full(5, np.nan), np.zeros(5), np.ones(5)))
+    with pytest.raises(ValueError, match="finite"):
+        bt.walk_forward([base] * 50)
+
+
+def test_blank_hook_never_switches_a_graded_market_to_metadata(tmp_path):
+    from reelscore import backtest as bt
+
+    path = tmp_path / "mixed.csv"
+    path.write_text(
+        "posted_at,platform,niche,hook,pace,sound_off,audio,share,reach,sends,saves\n"
+        "2026-01-01,local,finance,1,2,3,4,5,100,0,0\n"
+        "2026-01-02,local,finance,,2,3,4,5,100,0,0\n"
+    )
+    with pytest.raises(ValueError, match="incomplete"):
+        bt.run(path)

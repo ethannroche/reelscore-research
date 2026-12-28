@@ -34,7 +34,7 @@ vectors are errors. An empty profile ranks by checklist alone.
 | `min_aspect`, `max_aspect` | Width divided by height, rounded to three decimals, 0 to 100 |
 | `min_duration_s`, `max_duration_s` | Seconds, 0 to 600 |
 | `max_still_s`, `max_silence_s`, `max_first_sound_s` | Seconds, 0 to 600 |
-| `min_caption_coverage` | Fraction of eight samples with at least two words, 0 to 1 |
+| `min_caption_coverage` | Exact fraction of eight samples with at least two words. Seven hits give 0.875 and fail a 0.88 minimum. |
 | `min_total`, `min_hook`, `min_pace`, `min_sound_off`, `min_audio`, `min_share` | Integer score compared to a threshold from 0 to 100 |
 | `weights` | Specify all five keys from the README, each 0 to 100, at least one positive. The total uses their normalized weighted mean. |
 

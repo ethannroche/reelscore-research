@@ -115,6 +115,15 @@ def main(argv: list[str] | None = None) -> int:
     rv.add_argument("--ocr", action="store_true", help="sample burned-in captions with Tesseract")
     rv.add_argument("--json", action="store_true", help="emit measurements, rankings, deltas and violations")
     rv.add_argument("--require-pass", action="store_true", help="exit 1 if any profile has no passing edit")
+    rt = sub.add_parser("retention", help="locate changes in a local watch-ratio curve")
+    source = rt.add_mutually_exclusive_group(required=True)
+    source.add_argument("curve", nargs="?", type=Path, help="one video's elapsedVideoTimeRatio,audienceWatchRatio CSV")
+    source.add_argument("--demo", action="store_true", help="use a 20-second synthetic example")
+    rt.add_argument("--duration", help="exact video length in seconds, required with CSV")
+    rt.add_argument("--srt", type=Path, help="optional plain SRT from the same cut")
+    rt.add_argument("--min-change-pp", default="5", help="absolute change in percentage points, default 5")
+    rt.add_argument("--html", type=Path, help="write an offline timeline to a new file")
+    rt.add_argument("--json", action="store_true", help="include all observed and missing segments")
     c = sub.add_parser("calibrate", help="fit weights to logged results")
     c.add_argument("--log", default="data/results.csv")
     b = sub.add_parser("backtest", help="walk-forward test per market on a dated corpus")
@@ -179,7 +188,44 @@ def main(argv: list[str] | None = None) -> int:
     assess.add_argument("plan", type=Path)
     assess.add_argument("later", type=Path)
     assess.add_argument("--sha256", required=True)
+    hooks = sub.add_parser("hooks", help="compare matched organic openings across two time periods")
+    modes = hooks.add_subparsers(dest="action", required=True)
+    lock = modes.add_parser("freeze", help="match posts before joining week-one outcomes")
+    lock.add_argument("early", type=Path)
+    lock.add_argument("--split", required=True, help="UTC start of later period")
+    lock.add_argument("--feature", default="style", help="style, question, specific, stakes, second_person or setup_opener")
+    lock.add_argument("--test")
+    lock.add_argument("--control")
+    lock.add_argument("--out", type=Path, required=True)
+    read = modes.add_parser("score", help="audit a frozen comparison against day-seven views")
+    read.add_argument("plan", type=Path)
+    read.add_argument("later", type=Path)
+    read.add_argument("--sha256", required=True)
+    read.add_argument("--html", type=Path)
     a = p.parse_args(argv)
+
+    if a.cmd == "hooks":
+        from .hooks import command
+        try:
+            print(json.dumps(command(a), indent=2, allow_nan=False))
+            return 0
+        except (OSError, ValueError, csv.Error, KeyError, TypeError, OverflowError) as exc:
+            print(f"hooks: {exc}", file=sys.stderr)
+            return 2
+
+    if a.cmd == "retention":
+        from . import retention
+        try:
+            result = retention.run(a)
+            if a.html:
+                page = retention.html(result)
+                with a.html.open("x", encoding="utf-8") as out:
+                    out.write(page)
+            print(json.dumps(result, indent=2, allow_nan=False) if a.json else retention.render(result))
+            return 0
+        except (OSError, ValueError, csv.Error) as exc:
+            print(f"retention: {exc}", file=sys.stderr)
+            return 2
 
     if a.cmd in ("momentum", "finance-trial"):
         if a.cmd == "finance-trial":
@@ -239,7 +285,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.cmd == "report":
         from . import report
-        print(report.write(Path(a.corpus), Path(a.out)))
+        try:
+            print(report.write(Path(a.corpus), Path(a.out)))
+        except (KeyError, ValueError, OSError) as exc:
+            print(f"report: {exc}", file=sys.stderr)
+            return 2
         return 0
 
     if a.cmd == "market":
@@ -285,7 +335,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if a.cmd == "backtest":
-        print(json.dumps(bt.run(Path(a.corpus)), indent=2))
+        try:
+            print(json.dumps(bt.run(Path(a.corpus)), indent=2, allow_nan=False))
+        except (KeyError, ValueError, OSError) as exc:
+            print(f"backtest: {exc}", file=sys.stderr)
+            return 2
         return 0
 
     if a.cmd == "calibrate":

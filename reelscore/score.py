@@ -83,7 +83,7 @@ def sub_scores(m: dict) -> tuple[dict, list[str]]:
     else:
         sound_off = _ramp(m["caption_coverage"], 0.2, 0.85)
         if m["caption_coverage"] < 0.6:
-            notes.append(f"Readable words on screen in {m['caption_coverage']:.0%} of samples. Aim over 85%.")
+            notes.append(f"Readable words on screen in {m['caption_coverage']:.1%} of samples. Aim over 85%.")
 
     # AUDIO: present, not buried, no dead air.
     if not m["has_audio"]:

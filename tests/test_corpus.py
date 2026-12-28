@@ -310,3 +310,15 @@ def test_corpus_reports_channel_level_ranking_separately():
     result = bt.walk_forward_corpus(synth(n_accounts=4, posts=45))
     assert result["within_channel"]["channels"] == 4
     assert result["within_channel"]["median_rank_corr"] > 0.5
+
+
+def test_replay_rejects_nonfinite_metadata_inputs_and_predictions(monkeypatch):
+    import pytest
+
+    rows = synth()
+    monkeypatch.setattr(cm, "fit_model", lambda x, y: ("test", lambda batch: np.full(len(batch), np.inf)))
+    with pytest.raises(ValueError, match="finite"):
+        bt.walk_forward_corpus(rows)
+    monkeypatch.setattr(cm, "build", lambda rows: (np.array([[np.nan]]), np.array([1.0]), []))
+    with pytest.raises(ValueError, match="finite"):
+        bt.walk_forward_corpus(rows)

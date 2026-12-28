@@ -1,0 +1,195 @@
+{
+  "archive": "be74d041d5bada889015682e9d69e88f61e2b37c9b41ca7fb9adcc72ae9768f8",
+  "source_rows": 62389,
+  "eligible": 9414,
+  "embargoed": 545,
+  "train": {
+    "accelerating": {
+      "planned": 314,
+      "missing": 34,
+      "scored": 280,
+      "hits": 48,
+      "observed_pct": 17.1429,
+      "possible_pct": [
+        15.2866,
+        26.1146
+      ]
+    },
+    "other": {
+      "planned": 1110,
+      "missing": 90,
+      "scored": 1020,
+      "hits": 68,
+      "observed_pct": 6.6667,
+      "possible_pct": [
+        6.1261,
+        14.2342
+      ]
+    }
+  },
+  "test": {
+    "accelerating": {
+      "planned": 680,
+      "missing": 0,
+      "scored": 680,
+      "hits": 89,
+      "observed_pct": 13.0882,
+      "possible_pct": [
+        13.0882,
+        13.0882
+      ]
+    },
+    "other": {
+      "planned": 2083,
+      "missing": 0,
+      "scored": 2083,
+      "hits": 111,
+      "observed_pct": 5.3289,
+      "possible_pct": [
+        5.3289,
+        5.3289
+      ]
+    }
+  },
+  "later": {
+    "accelerating": {
+      "planned": 1572,
+      "missing": 856,
+      "scored": 716,
+      "hits": 89,
+      "observed_pct": 12.4302,
+      "possible_pct": [
+        5.6616,
+        60.1145
+      ]
+    },
+    "other": {
+      "planned": 3110,
+      "missing": 1650,
+      "scored": 1460,
+      "hits": 56,
+      "observed_pct": 3.8356,
+      "possible_pct": [
+        1.8006,
+        54.8553
+      ]
+    }
+  },
+  "forecast": {
+    "planned": 2763,
+    "scored": 2763,
+    "hits": 200,
+    "names": 1549,
+    "scores": {
+      "constant": {
+        "forecast_pct": 8.923077,
+        "brier": 0.06742926,
+        "equal_name_brier": 0.06979608
+      },
+      "size_length": {
+        "forecast_pct": 8.423812,
+        "brier": 0.06527345,
+        "equal_name_brier": 0.0672474
+      },
+      "size_length_acceleration": {
+        "forecast_pct": 8.142803,
+        "brier": 0.06485738,
+        "equal_name_brier": 0.06726482
+      }
+    }
+  },
+  "unseen_names": {
+    "planned": 2763,
+    "scored": 2763,
+    "hits": 200,
+    "names": 1549,
+    "scores": {
+      "constant": {
+        "forecast_pct": 8.923077,
+        "brier": 0.06742926,
+        "equal_name_brier": 0.06979608
+      },
+      "size_length": {
+        "forecast_pct": 8.423812,
+        "brier": 0.06527345,
+        "equal_name_brier": 0.0672474
+      },
+      "size_length_acceleration": {
+        "forecast_pct": 8.142803,
+        "brier": 0.06485738,
+        "equal_name_brier": 0.06726482
+      }
+    }
+  },
+  "alternative_targets": {
+    "2": {
+      "planned": 2763,
+      "scored": 2763,
+      "hits": 448,
+      "names": 1549,
+      "scores": {
+        "constant": {
+          "forecast_pct": 16.538462,
+          "brier": 0.13586289,
+          "equal_name_brier": 0.14482132
+        },
+        "size_length": {
+          "forecast_pct": 15.687728,
+          "brier": 0.12869545,
+          "equal_name_brier": 0.13586771
+        },
+        "size_length_acceleration": {
+          "forecast_pct": 15.248658,
+          "brier": 0.12788589,
+          "equal_name_brier": 0.13611163
+        }
+      }
+    },
+    "5": {
+      "planned": 2763,
+      "scored": 2763,
+      "hits": 74,
+      "names": 1549,
+      "scores": {
+        "constant": {
+          "forecast_pct": 4.769231,
+          "brier": 0.0265024,
+          "equal_name_brier": 0.0290262
+        },
+        "size_length": {
+          "forecast_pct": 4.431801,
+          "brier": 0.02620737,
+          "equal_name_brier": 0.02862153
+        },
+        "size_length_acceleration": {
+          "forecast_pct": 4.255596,
+          "brier": 0.02602132,
+          "equal_name_brier": 0.02848806
+        }
+      }
+    }
+  },
+  "later_complete": {
+    "planned": 4682,
+    "scored": 2176,
+    "hits": 145,
+    "names": 1181,
+    "scores": {
+      "constant": {
+        "forecast_pct": 8.923077,
+        "brier": 0.06270619,
+        "equal_name_brier": 0.08169516
+      },
+      "size_length": {
+        "forecast_pct": 8.444133,
+        "brier": 0.06173506,
+        "equal_name_brier": 0.08022257
+      },
+      "size_length_acceleration": {
+        "forecast_pct": 8.585503,
+        "brier": 0.06099442,
+        "equal_name_brier": 0.07969076
+      }
+    }
+  }
+}

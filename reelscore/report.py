@@ -20,10 +20,14 @@ def table(results: dict, run_on: date) -> str:
         ci = r.get("rank_corr_90ci")
         within = r.get("within_channel", {})
         channel = f"{within['median_rank_corr']} ({within['channels']})" if within.get("channels") else "n/a"
+        lift = r.get("top_third_vs_bottom_third")
         lines.append("| {} | {} | {} | {} | {} | {} | {} | {} |".format(
             market, r.get("posts", 0), r.get("predictions", 0), r.get("rank_corr", "n/a"),
-            f"{ci[0]} to {ci[1]}" if ci else "n/a", r.get("top_third_vs_bottom_third", "n/a"),
+            f"{ci[0]} to {ci[1]}" if ci else "n/a", lift if lift is not None else "n/a",
             channel, r.get("status", "unproven")))
+    for market, result in sorted(results.items()):
+        if result.get("target"):
+            lines += ["", f"Graded outcome for {market} is `{result['target']}`."]
     lines += ["", "The metadata model ranks views relative to the account's earlier median. "
               "Within channel reports the median correlation across accounts with at least 20 predictions. "
               "File-grade experiments can instead use sends plus half of saves per reach.", "",

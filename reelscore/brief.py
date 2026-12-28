@@ -93,7 +93,7 @@ def _edit(row, measurement):
     issues = "".join(_violation(v, duration) for v in row["violations"])
     notes = "".join(f'<li>{escape(n)}</li>' for n in row["notes"])
     ocr = measurement["caption_coverage"]
-    captions = f"Text in {ocr:.0%} of samples" if ocr is not None else "Text not checked"
+    captions = f"Text in {ocr:.1%} of samples" if ocr is not None else "Text not checked"
     return f"""<article><div class="row"><div class="id">{flag}<h3>{escape(row["id"])}</h3></div>
     <div><span class="total">{row["total"]}</span><span class="muted"> / 100{delta}</span></div></div>
     <div class="muted">{measurement["width"]} × {measurement["height"]} · {duration:.2f} s · {captions}</div>

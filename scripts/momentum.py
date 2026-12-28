@@ -112,7 +112,7 @@ def key(title):
     return hashlib.sha256(title.encode()).hexdigest() if title.strip() else ""
 
 
-def same_day(rows, minimum=1, maximum=60):
+def same_day_candidates(rows, minimum=1, maximum=60):
     # Fix the first cohort per display name before looking at later measurements.
     counts = Counter(r["video_id"] for r in rows)
     cohorts = defaultdict(list)
@@ -127,6 +127,11 @@ def same_day(rows, minimum=1, maximum=60):
     for (_, channel), videos in sorted(cohorts.items()):
         if len(videos) >= 3:
             first.setdefault(channel, videos)
+    return first
+
+
+def same_day(rows, minimum=1, maximum=60):
+    first = same_day_candidates(rows, minimum, maximum)
     early = [{k: r[k] for k in EARLY} for videos in first.values() for r in videos]
     plan = freeze(early)
     valid = {ch for ch, vs in first.items() if all(r["day19"] for r in vs)}
@@ -160,7 +165,7 @@ def same_day(rows, minimum=1, maximum=60):
     )
 
 
-def study(raw_path, labels_path=None):
+def read_rows(raw_path):
     raw = []
     for v, channel, dur, _, stamp, *points in observations(raw_path):
         raw.append(
@@ -175,6 +180,11 @@ def study(raw_path, labels_path=None):
                 },
             )
         )
+    return raw
+
+
+def study(raw_path, labels_path=None):
+    raw = read_rows(raw_path)
     result = {
         "same_day": same_day(raw),
         "same_day_12_20": same_day(raw,12,20),

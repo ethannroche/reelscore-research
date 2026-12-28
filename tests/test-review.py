@@ -142,3 +142,18 @@ def test_html_escapes_labels_and_excludes_private_text(demo):
     body = html(report)
     assert "<script>" not in body and "&lt;script&gt;" in body
     assert "private" not in body and "draft.mov" not in body
+
+
+@pytest.mark.parametrize("hits,limit,passes", [(7, 0.88, False), (5, 0.625, True)])
+def test_caption_threshold_uses_exact_sample_share(monkeypatch, demo, hits, limit, passes):
+    from reelscore.brief import _edit
+
+    reads = iter(["two words"] * hits + [""] * (8 - hits) + ["opening text"])
+    monkeypatch.setattr(features, "text_on_screen", lambda *args: next(reads))
+    coverage = features.caption_coverage("fixture", 4)
+    assert coverage["caption_coverage"] == hits / 8
+    measured = features.measure(str(demo.parent / "recut.mov"), ocr=False)
+    result = review._evaluate("recut", {**measured, **coverage},
+                              {"min_caption_coverage": limit}, DEFAULT_WEIGHTS, "test")
+    assert result["passes"] is passes
+    assert f"Text in {hits / 8:.1%}" in _edit(result, {**measured, **coverage})

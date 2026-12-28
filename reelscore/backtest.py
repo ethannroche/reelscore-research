@@ -10,6 +10,7 @@ import csv
 from bisect import bisect_right
 from collections import defaultdict
 from datetime import timedelta
+from math import isfinite
 from pathlib import Path
 
 import numpy as np
@@ -24,13 +25,45 @@ PROVEN_CORR = 0.30
 PROVEN_LIFT = 1.5
 
 
+def _require_finite(*values) -> None:
+    # Sorting NaNs can create artificial ranks, even for a constant feature.
+    if not all(np.isfinite(value).all() for value in values):
+        raise ValueError("backtest inputs and derived values must be finite")
+
+
+def _count(row: dict, field: str) -> float:
+    try:
+        value = float(row.get(field))
+    except (ValueError, TypeError):
+        raise ValueError(f"missing or invalid {field}") from None
+    if not isfinite(value) or value < 0:
+        raise ValueError(f"{field} must be finite and nonnegative")
+    return value
+
+
+def _engagement_rate(row: dict, sends_field: str) -> float:
+    reach = _count(row, "reach")
+    if reach == 0:
+        raise ValueError("engagement needs positive reach")
+    rate = (_count(row, sends_field) + 0.5 * _count(row, "saves")) / reach
+    _require_finite(rate)
+    return rate
+
+
+def _target_kind(row: dict) -> str:
+    # Presence determines the outcome. A recorded zero is an observation.
+    if any(row.get(key) not in (None, "") for key in ("sends", "saves")):
+        return "engagement_per_reach"
+    return "reach_over_median"
+
+
 def _target(r: dict) -> float:
-    reach = float(r.get("reach") or 0)
-    sends, saves = float(r.get("sends") or 0), float(r.get("saves") or 0)
-    if sends + saves > 0 and reach > 0:
-        return (sends + 0.5 * saves) / reach
-    med = float(r.get("account_median") or 0)
-    return reach / med if med > 0 else 0.0
+    if _target_kind(r) == "engagement_per_reach":
+        return _engagement_rate(r, "sends")
+    median = _count(r, "account_median")
+    if median == 0:
+        raise ValueError("relative reach needs a positive account_median")
+    return _count(r, "reach") / median
 
 
 def load(path: Path) -> dict[str, list[dict]]:
@@ -50,10 +83,14 @@ def _fit(x: np.ndarray, y: np.ndarray, ridge: float = 1.0) -> tuple[np.ndarray, 
 
 
 def walk_forward(rows: list[dict], seed: int = 0) -> dict:
+    targets = {_target_kind(row) for row in rows}
+    if len(targets) > 1:
+        raise ValueError("cannot mix engagement and relative reach in one graded market")
     x = np.array([[float(r[k]) for k in KEYS] for r in rows])
     y = np.array([_target(r) for r in rows])
+    _require_finite(x, y)
     n = len(y)
-    out = {"posts": n}
+    out = {"posts": n, "target": next(iter(targets), None)}
     if n < MIN_TRAIN + 5:
         return {**out, "status": "unproven", "why": f"{n} posts; need {MIN_TRAIN + MIN_TEST} to judge"}
     preds, truth, prior_scores = [], [], []
@@ -64,28 +101,33 @@ def walk_forward(rows: list[dict], seed: int = 0) -> dict:
         prior_scores.append(float(x[i] @ prior))
         truth.append(y[i])
     p, t, q = np.array(preds), np.array(truth), np.array(prior_scores)
+    _require_finite(p, q)
     k = max(1, len(p) // 3)
     order = np.argsort(p)
     top, bottom = t[order[-k:]].mean(), t[order[:k]].mean()
-    lift = float(top / bottom) if bottom > 0 else float("inf")
+    _require_finite(top, bottom)
+    lift = float(top / bottom) if bottom > 0 else None
+    if lift is not None:
+        _require_finite(lift)
     rng = np.random.default_rng(seed)
     boots = [spearman(p[idx], t[idx]) for idx in (rng.integers(0, len(p), len(p)) for _ in range(500))]
     lo, hi = np.percentile(boots, [5, 95])
     corr = spearman(p, t)
-    proven = len(p) >= MIN_TEST and lo > 0 and corr >= PROVEN_CORR and lift >= PROVEN_LIFT
+    proven = (len(p) >= MIN_TEST and lo > 0 and corr >= PROVEN_CORR
+              and lift is not None and lift >= PROVEN_LIFT)
     return {**out, "predictions": len(p), "rank_corr": round(corr, 3),
             "rank_corr_90ci": [round(float(lo), 3), round(float(hi), 3)],
             "rank_corr_priors_only": round(spearman(q, t), 3),
-            "top_third_vs_bottom_third": round(lift, 2),
+            "top_third_vs_bottom_third": round(lift, 2) if lift is not None else None,
             "status": "proven" if proven else "unproven",
             "why": "" if proven else f"needs {MIN_TEST}+ predictions, corr >= {PROVEN_CORR} with a 90% interval above 0, lift >= {PROVEN_LIFT}"}
 
 
-def _send_save_rate(r: dict):
+def _send_save_rate(r: dict) -> float | None:
+    # Optional owner insights may be absent in a metadata snapshot.
     try:
-        reach = float(r["reach"])
-        return (float(r.get("shares") or 0) + 0.5 * float(r.get("saves") or 0)) / reach if reach > 0 else None
-    except (KeyError, TypeError, ValueError):
+        return _engagement_rate(r, "shares")
+    except ValueError:
         return None
 
 
@@ -96,6 +138,7 @@ def walk_forward_corpus(rows: list[dict], seed: int = 0) -> dict:
     of saves, per reach. It is reported next to the main label and never decides proven/unproven.
     """
     x, y, kept = cm.build(rows)
+    _require_finite(x, y)
     n = len(y)
     out = {"posts": len(rows), "usable": n}
     if n < MIN_TRAIN + 5:
@@ -120,16 +163,19 @@ def walk_forward_corpus(rows: list[dict], seed: int = 0) -> dict:
         p[i - start:i - start + step] = predict(x[i:i + step])
     t = y[start:]
     ratio = np.exp(t)  # views relative to the account's usual
+    _require_finite(p, ratio)
     k = max(1, len(p) // 3)
     order = np.argsort(p)
     # medians, not means: a handful of viral posts would otherwise decide the lift
     lift = float(np.median(ratio[order[-k:]]) / np.median(ratio[order[:k]]))
+    _require_finite(lift)
     rng = np.random.default_rng(seed)
     boots = [spearman(p[idx], t[idx]) for idx in (rng.integers(0, len(p), len(p)) for _ in range(500))]
     lo, hi = np.percentile(boots, [5, 95])
     corr = spearman(p, t)
     proven = len(p) >= MIN_TEST and lo > 0 and corr >= PROVEN_CORR and lift >= PROVEN_LIFT
     w, *_ = cm.fit(x, y)
+    _require_finite(w)
     top = np.argsort(-np.abs(w))[:5]
     out.update({"model": name, "predictions": len(p), "rank_corr": round(corr, 3),
                 "rank_corr_90ci": [round(float(lo), 3), round(float(hi), 3)],
@@ -162,6 +208,9 @@ def walk_forward_corpus(rows: list[dict], seed: int = 0) -> dict:
 def run(path: Path) -> dict:
     out = {}
     for market, rows in sorted(load(path).items()):
-        graded = all((r.get("hook") or "") != "" for r in rows)
+        present = [row.get(k) not in (None, "") for row in rows for k in KEYS]
+        graded = any(present)
+        if graded and not all(present):
+            raise ValueError(f"{market}: incomplete grades, provide all five scores for every row")
         out[market] = walk_forward(rows) if graded else walk_forward_corpus(rows)
     return out

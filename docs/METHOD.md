@@ -30,6 +30,8 @@ These metadata checks differ from the [momentum comparison](Momentum.md), which 
 
 ## Optional owner data
 
+For graded `backtest` and `report` runs, provide all five scores for every row and use one outcome per platform and niche. The replay rejects nonfinite features, outcomes and model predictions before ranking. Provide both sends and saves plus positive reach for `engagement_per_reach`. Two zeros mean zero engagement. If both engagement fields are empty throughout a market, provide reach and a positive account median for `reach_over_median`. Partial fields or mixed outcomes stop the replay. When the bottom third averages zero, lift is undefined and the gate stays unproven. The optional metadata owner metric excludes rows without complete shares and saves.
+
 For `calibrate --log data/results.csv`, record comparable outcomes at a consistent age.
 
 ```csv
